@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import '../constants.dart';
 import 'custom_text.dart';
 
@@ -49,21 +50,19 @@ class NewsFeedCard extends StatelessWidget {
                   child: const Icon(Icons.person, color: AppColors.grey),
                 ),
                 SizedBox(width: 10.w),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    CustomText(
-                      text: authorName,
-                      fontWeight: FontWeight.bold,
-                    ),
-                    CustomText(
-                      text: date,
-                      fontSize: 13,
-                      color: AppColors.grey,
-                    ),
-                  ],
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      CustomText(text: authorName, fontWeight: FontWeight.bold),
+                      CustomText(
+                        text: date,
+                        fontSize: 13,
+                        color: AppColors.grey,
+                      ),
+                    ],
+                  ),
                 ),
-                const Spacer(),
                 const Icon(Icons.more_horiz, color: AppColors.grey),
               ],
             ),
@@ -111,10 +110,12 @@ class NewsFeedCard extends StatelessWidget {
                 SizedBox(width: 4.w),
                 CustomText(text: '$likes'),
                 const Spacer(),
-                const CustomText(
-                  text: '42 Comments   5 Shares',
-                  fontSize: 13,
-                  color: AppColors.grey,
+                const Flexible(
+                  child: CustomText(
+                    text: '42 Comments   5 Shares',
+                    fontSize: 13,
+                    color: AppColors.grey,
+                  ),
                 ),
               ],
             ),

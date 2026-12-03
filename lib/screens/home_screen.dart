@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 import 'newsfeed_screen.dart';
+import 'notification_screen.dart';
 
 // The main screen: a "facebook" app bar and a bottom navigation bar
 // (Home, Notifications). Tapping Home shows the newsfeed.
@@ -18,7 +19,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   static const List<Widget> _pages = <Widget>[
     NewsFeedScreen(),
-    Center(child: Text('Notifications')),
+    NotificationScreen(),
   ];
 
   void _onItemTapped(int index) {
