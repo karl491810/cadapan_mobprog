@@ -1,12 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import 'constants.dart';
 import 'screens/home_screen.dart';
 import 'screens/newsfeed_screen.dart';
-
-// App entry.
-// TODO: In pubspec.yaml, replace 'surname' with your own surname
-// (name: surname_mobprog). The folder name is surname_mobprog.
 
 void main() {
   runApp(const MyApp());
@@ -25,9 +22,11 @@ class MyApp extends StatelessWidget {
         return MaterialApp(
           debugShowCheckedModeBanner: false,
           scrollBehavior: const _CleanScrollBehavior(),
-          title: 'Facebook',
+          title: appName,
           theme: ThemeData(
+            colorScheme: ColorScheme.fromSeed(seedColor: AppColors.facebookBlue),
             primaryColor: AppColors.facebookBlue,
+            dividerColor: AppColors.lightGrey,
             scaffoldBackgroundColor: AppColors.background,
             appBarTheme: const AppBarTheme(
               backgroundColor: AppColors.white,

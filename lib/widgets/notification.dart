@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../constants.dart';
 import 'custom_text.dart';
 
 class Notification extends StatelessWidget {
@@ -18,26 +19,42 @@ class Notification extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.all(15.w),
+      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 13.h),
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(Icons.person, size: 50.sp),
-          SizedBox(width: 10.w),
+          CircleAvatar(
+            radius: 19.r,
+            backgroundColor: AppColors.lightGrey,
+            foregroundColor: AppColors.facebookBlue,
+            child: Icon(Icons.person_outline, size: 22.sp),
+          ),
+          SizedBox(width: 12.w),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 CustomText(
                   text: name,
-                  fontSize: 20,
+                  fontSize: 16,
+                  color: AppColors.black,
                   fontWeight: FontWeight.w800,
                 ),
-                CustomText(text: 'Posted: $post', fontSize: 13),
-                CustomText(text: description, fontSize: 12),
+                SizedBox(height: 2.h),
+                CustomText(
+                  text: 'Posted: $post',
+                  fontSize: 14,
+                  color: AppColors.black,
+                ),
+                SizedBox(height: 2.h),
+                CustomText(
+                  text: description,
+                  fontSize: 13,
+                  color: AppColors.grey,
+                ),
               ],
             ),
           ),
-          const Icon(Icons.more_horiz),
         ],
       ),
     );

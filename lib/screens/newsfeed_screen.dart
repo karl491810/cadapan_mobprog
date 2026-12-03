@@ -1,11 +1,7 @@
 import 'package:flutter/material.dart';
-import '../widgets/newsfeed_card.dart';
 
-// The newsfeed: a list of two posts.
-// TODO: Post 1 is YOUR post. Replace 'Your Name' with your own name
-// and write your own post text.
-// TODO: Post 2 is by a CLASSMATE you pick. Replace "Classmate's Name"
-// with their name and write their post text.
+import '../constants.dart';
+import '../widgets/newsfeed_card.dart';
 
 class Post {
   Post({
@@ -13,6 +9,8 @@ class Post {
     required this.date,
     required this.text,
     required this.likes,
+    required this.comments,
+    required this.shares,
     this.imageAsset,
   });
 
@@ -20,6 +18,8 @@ class Post {
   final String date;
   final String text;
   int likes;
+  final int comments;
+  final int shares;
   final String? imageAsset;
 }
 
@@ -33,33 +33,96 @@ class NewsFeedScreen extends StatefulWidget {
 class _NewsFeedScreenState extends State<NewsFeedScreen> {
   final List<Post> _posts = [
     Post(
-      authorName: 'Karl Michael Cadapan',
+      authorName: profileName,
       date: 'November 23',
-      text: 'Enjoying my day! Keep learning and improving.', 
+      text: 'Enjoying my day! Keep learning and improving.',
       likes: 100,
-      imageAsset: null,
+      comments: 42,
+      shares: 5,
     ),
     Post(
-      authorName: "Jacho Aberin",
+      authorName: 'Jacho Aberin',
       date: 'November 23',
       text: 'Another productive day at school!',
       likes: 200,
-      // TODO: Add an image file named post_image.png to assets/images/,
-      // or change this path to your own image. If the file is missing,
-      // the card shows a grey placeholder instead of crashing.
+      comments: 27,
+      shares: 8,
       imageAsset: 'assets/images/school_day.jpg',
+    ),
+    Post(
+      authorName: 'Mika Reyes',
+      date: 'November 22',
+      text: 'I left our study group notes in the shared class folder.',
+      likes: 38,
+      comments: 6,
+      shares: 4,
+    ),
+    Post(
+      authorName: 'Luis Santos',
+      date: 'November 21',
+      text: 'Tried ListView.builder today. Adding a new post is down to one list entry.',
+      likes: 27,
+      comments: 9,
+      shares: 2,
+    ),
+    Post(
+      authorName: 'Hannah Cruz',
+      date: 'November 20',
+      text: 'The courtyard is quiet right after the morning rush.',
+      likes: 63,
+      comments: 4,
+      shares: 1,
+    ),
+    Post(
+      authorName: 'Noah Dizon',
+      date: 'November 19',
+      text: 'Testing a green palette for the design club mockup.',
+      likes: 46,
+      comments: 11,
+      shares: 3,
+    ),
+    Post(
+      authorName: 'Alyssa Flores',
+      date: 'November 18',
+      text: 'My lab checklist starts with testing every screen at phone width.',
+      likes: 52,
+      comments: 7,
+      shares: 6,
+    ),
+    Post(
+      authorName: 'Paolo Garcia',
+      date: 'November 17',
+      text: 'The Wi-Fi near the second-floor library desks is working again.',
+      likes: 19,
+      comments: 3,
+      shares: 0,
+    ),
+    Post(
+      authorName: 'Sofia Lim',
+      date: 'November 16',
+      text: 'Our mobile programming review group is meeting in 412MB.',
+      likes: 34,
+      comments: 8,
+      shares: 2,
+    ),
+    Post(
+      authorName: 'Lea Torres',
+      date: 'November 15',
+      text: 'Thanks to everyone who came to our first campus meetup.',
+      likes: 71,
+      comments: 12,
+      shares: 7,
     ),
   ];
 
-  void _likePost(int index) {
-    setState(() {
-      _posts[index].likes += 1;
-    });
+  void _likePost(Post post) {
+    setState(() => post.likes++);
   }
 
   @override
   Widget build(BuildContext context) {
     return ListView.builder(
+      key: const PageStorageKey('newsfeed'),
       itemCount: _posts.length,
       itemBuilder: (context, index) {
         final post = _posts[index];
@@ -68,8 +131,10 @@ class _NewsFeedScreenState extends State<NewsFeedScreen> {
           date: post.date,
           text: post.text,
           likes: post.likes,
+          comments: post.comments,
+          shares: post.shares,
           imageAsset: post.imageAsset,
-          onLike: () => _likePost(index),
+          onLike: () => _likePost(post),
         );
       },
     );
