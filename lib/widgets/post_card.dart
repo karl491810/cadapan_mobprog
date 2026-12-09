@@ -7,8 +7,8 @@ import 'custom_text.dart';
 // One post in the newsfeed: avatar, name, date, post text,
 // an optional image, and the like, comment, and share row.
 
-class NewsFeedCard extends StatelessWidget {
-  const NewsFeedCard({
+class PostCard extends StatelessWidget {
+  const PostCard({
     super.key,
     required this.authorName,
     required this.date,

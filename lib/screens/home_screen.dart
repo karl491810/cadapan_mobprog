@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 import 'newsfeed_screen.dart';
 import 'notification_screen.dart';
+import 'profile_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -40,7 +41,7 @@ class _HomeScreenState extends State<HomeScreen> {
       label: 'Profile',
       title: 'Profile',
       icon: Icons.person_outline,
-      screen: _ProfileScreen(),
+      screen: ProfileScreen(),
     ),
   ];
 
@@ -109,39 +110,6 @@ class _PeopleScreen extends StatelessWidget {
           subtitle: Text(connection),
         );
       },
-    );
-  }
-}
-
-class _ProfileScreen extends StatelessWidget {
-  const _ProfileScreen();
-
-  @override
-  Widget build(BuildContext context) {
-    return ListView(
-      padding: const EdgeInsets.all(24),
-      children: [
-        const Align(
-          alignment: Alignment.centerLeft,
-          child: CircleAvatar(
-            radius: 32,
-            backgroundColor: AppColors.lightGrey,
-            foregroundColor: AppColors.facebookBlue,
-            child: Text('KC', style: TextStyle(fontSize: 23)),
-          ),
-        ),
-        const SizedBox(height: 16),
-        Text(
-          profileName,
-          style: Theme.of(context).textTheme.headlineSmall
-              ?.copyWith(color: AppColors.black, fontWeight: FontWeight.bold),
-        ),
-        const SizedBox(height: 4),
-        const Text(
-          'Mobile Programming',
-          style: TextStyle(color: AppColors.grey),
-        ),
-      ],
     );
   }
 }

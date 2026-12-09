@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../constants.dart';
-import '../widgets/notification.dart' as notif;
+import '../widgets/custom_info.dart';
 
 typedef _NotificationEntry = ({String name, String post, String description});
 
@@ -122,7 +122,7 @@ class NotificationScreen extends StatelessWidget {
             const Divider(height: 1, indent: 72, endIndent: 16),
         itemBuilder: (context, index) {
           final entry = _notifications[index];
-          return notif.Notification(
+          return CustomInfo(
             name: entry.name,
             post: entry.post,
             description: entry.description,
