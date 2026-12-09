@@ -39,7 +39,7 @@ class _HomeScreenState extends State<HomeScreen> {
     ),
     (
       label: 'Profile',
-      title: 'Profile',
+      title: profileName,
       icon: Icons.person_outline,
       screen: ProfileScreen(),
     ),

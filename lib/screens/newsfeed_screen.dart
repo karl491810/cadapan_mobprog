@@ -12,6 +12,7 @@ class Post {
     required this.comments,
     required this.shares,
     this.imageAsset,
+    this.avatarSource,
   });
 
   final String authorName;
@@ -21,6 +22,7 @@ class Post {
   final int comments;
   final int shares;
   final String? imageAsset;
+  final String? avatarSource;
 }
 
 class NewsFeedScreen extends StatefulWidget {
@@ -34,6 +36,7 @@ class _NewsFeedScreenState extends State<NewsFeedScreen> {
   final List<Post> _posts = [
     Post(
       authorName: profileName,
+      avatarSource: profilePhoto,
       date: 'November 23',
       text: 'Enjoying my day! Keep learning and improving.',
       likes: 100,
@@ -47,7 +50,8 @@ class _NewsFeedScreenState extends State<NewsFeedScreen> {
       likes: 200,
       comments: 27,
       shares: 8,
-      imageAsset: 'assets/images/school_day.jpg',
+      imageAsset: schoolPhoto,
+      avatarSource: schoolPhoto,
     ),
     Post(
       authorName: 'Mika Reyes',
@@ -67,6 +71,7 @@ class _NewsFeedScreenState extends State<NewsFeedScreen> {
     ),
     Post(
       authorName: 'Hannah Cruz',
+      avatarSource: networkSchoolPhoto,
       date: 'November 20',
       text: 'The courtyard is quiet right after the morning rush.',
       likes: 63,
@@ -134,6 +139,7 @@ class _NewsFeedScreenState extends State<NewsFeedScreen> {
           comments: post.comments,
           shares: post.shares,
           imageAsset: post.imageAsset,
+          avatarSource: post.avatarSource,
           onLike: () => _likePost(post),
         );
       },

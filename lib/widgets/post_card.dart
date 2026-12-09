@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../constants.dart';
+import 'custom_info.dart';
 import 'custom_text.dart';
 
 // One post in the newsfeed: avatar, name, date, post text,
@@ -17,6 +18,7 @@ class PostCard extends StatelessWidget {
     required this.comments,
     required this.shares,
     this.imageAsset,
+    this.avatarSource,
     required this.onLike,
   });
 
@@ -27,11 +29,12 @@ class PostCard extends StatelessWidget {
   final int comments;
   final int shares;
   final String? imageAsset;
+  final String? avatarSource;
   final VoidCallback onLike;
 
   @override
   Widget build(BuildContext context) {
-    final asset = imageAsset;
+    final asset = imageAsset?.trim();
 
     return Card(
       margin: EdgeInsets.symmetric(vertical: 8.h, horizontal: 8.w),
@@ -45,14 +48,7 @@ class PostCard extends StatelessWidget {
             // Avatar, name, and date.
             Row(
               children: [
-                CircleAvatar(
-                  radius: 20.r,
-                  backgroundColor: AppColors.lightGrey,
-                  child: const Icon(
-                    Icons.person_outline,
-                    color: AppColors.facebookBlue,
-                  ),
-                ),
+                AppAvatar(source: avatarSource, radius: 20.r),
                 SizedBox(width: 10.w),
                 Expanded(
                   child: Column(
@@ -77,21 +73,19 @@ class PostCard extends StatelessWidget {
             SizedBox(height: 10.h),
             // Post text.
             CustomText(text: text, color: AppColors.black),
-            if (asset != null) ...[
+            if (asset != null && asset.isNotEmpty) ...[
               SizedBox(height: 10.h),
               ClipRRect(
                 borderRadius: BorderRadius.circular(8.r),
-                child: Image.asset(
-                  asset,
-                  semanticLabel: 'Photo shared by $authorName',
+                child: SizedBox(
                   width: double.infinity,
                   height: 200.h,
-                  fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) => Padding(
-                    padding: EdgeInsets.symmetric(vertical: 8.h),
-                    child: const CustomText(
-                      text: 'Photo unavailable',
-                      color: AppColors.grey,
+                  child: AppPhoto(
+                    source: asset,
+                    semanticLabel: 'Photo shared by $authorName',
+                    fallback: const ColoredBox(
+                      color: AppColors.lightGrey,
+                      child: Center(child: Text('Photo unavailable')),
                     ),
                   ),
                 ),
@@ -101,7 +95,11 @@ class PostCard extends StatelessWidget {
             // Likes, comments, and shares.
             Row(
               children: [
-                const Icon(Icons.thumb_up, color: AppColors.facebookBlue, size: 18),
+                const Icon(
+                  Icons.thumb_up,
+                  color: AppColors.facebookBlue,
+                  size: 18,
+                ),
                 SizedBox(width: 4.w),
                 CustomText(text: '$likes'),
                 SizedBox(width: 10.w),
