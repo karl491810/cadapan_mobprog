@@ -15,7 +15,11 @@ class ProfileScreen extends StatefulWidget {
 class _ProfileScreenState extends State<ProfileScreen> {
   static const _followers = 248;
   static const _followingCount = 128;
-  static const _photos = [campusCover, schoolPhoto, profilePhoto];
+  static const _photos = [
+    (source: profileCover, label: 'FORMBOUND cover'),
+    (source: profilePostPhoto, label: 'FORMBOUND shirts'),
+    (source: profilePhoto, label: 'Cat profile photo'),
+  ];
   bool _following = false;
   int _postLikes = 12;
 
@@ -56,13 +60,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
           Stack(
             children: [
               Padding(
-                padding: const EdgeInsets.only(bottom: 37),
-                child: Image.asset(
-                  campusCover,
-                  width: double.infinity,
-                  height: 154,
-                  fit: BoxFit.cover,
-                  semanticLabel: 'Campus walkway',
+                padding: const EdgeInsets.only(bottom: 75),
+                child: AspectRatio(
+                  aspectRatio: 851 / 315,
+                  child: Image.asset(
+                    profileCover,
+                    fit: BoxFit.contain,
+                    semanticLabel: 'FORMBOUND Original Series cover',
+                  ),
                 ),
               ),
               const Positioned(
@@ -138,9 +143,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
           avatarSource: profilePhoto,
           date: 'December 9',
           text:
-              'A study break between classes. I’m practicing Flutter layouts '
-              'and building this profile for Mobile Programming.',
-          imageAsset: schoolPhoto,
+              'A look at the front and back of the FORMBOUND Original '
+              'Series 001 shirts.',
+          imageAsset: profilePostPhoto,
           likes: _postLikes,
           comments: 3,
           shares: 1,
@@ -169,10 +174,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
         ),
         Divider(height: 1, indent: 64),
         CustomInfo(
-          name: 'Current project',
-          description:
-              'CampusLoop, a Flutter app for campus posts and updates.',
-          icon: Icons.phone_android_outlined,
+          name: 'FORMBOUND',
+          description: 'Working on Original Series 001, my debut collection.',
+          icon: Icons.checkroom_outlined,
         ),
       ],
     );
@@ -191,12 +195,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
       itemBuilder: (context, index) => ClipRRect(
         borderRadius: BorderRadius.circular(8),
         child: AppPhoto(
-          source: _photos[index],
-          semanticLabel: [
-            'Campus walkway',
-            'Study desk',
-            'Profile avatar',
-          ][index],
+          source: _photos[index].source,
+          semanticLabel: _photos[index].label,
           fallback: const ColoredBox(
             color: AppColors.lightGrey,
             child: Icon(Icons.image_not_supported_outlined),

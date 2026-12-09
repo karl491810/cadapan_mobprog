@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 
 const appName = 'CampusLoop';
 const profileName = 'Karl Michael Cadapan';
-const profilePhoto = 'assets/images/student_avatar.jpg';
-const campusCover = 'assets/images/campus_cover.jpg';
+const profilePhoto = 'assets/images/profile_cat.jpg';
+const profileCover = 'assets/images/formbound_cover.png';
+const profilePostPhoto = 'assets/images/formbound_shirts.jpg';
 const schoolPhoto = 'assets/images/school_day.jpg';
 // CampusLoop's existing Lab 2A photo also demonstrates a remote image source.
 const networkSchoolPhoto =

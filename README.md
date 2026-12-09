@@ -30,4 +30,4 @@ I added ProfileScreen as another destination in HomeScreen’s existing bottom n
 
 One challenge was scrolling through the header and tab content together. I used NestedScrollView with a pinned TabBar so the cover and profile details can scroll away while the tabs stay accessible. I also needed to support assets, web URLs, and empty values in the same layout. AppPhoto checks the source and supplies a fallback when an image is unavailable. For a text-only post, PostCard skips the attachment area so the card retains its normal spacing.
 
-The profile uses sample follower counts and an illustrated avatar. Codex assisted with coding, testing, and preparing the submission materials.
+The profile uses sample follower counts, my cat photo, and the FORMBOUND cover and shirt photos. Codex assisted with coding, testing, and preparing the submission materials.

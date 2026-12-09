@@ -21,5 +21,6 @@ flutter:
   uses-material-design: true
   assets:
     - assets/images/school_day.jpg
-    - assets/images/campus_cover.jpg
-    - assets/images/student_avatar.jpg
+    - assets/images/formbound_cover.png
+    - assets/images/profile_cat.jpg
+    - assets/images/formbound_shirts.jpg
