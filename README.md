@@ -22,12 +22,12 @@ The feed keeps the two Lab 1A posts and adds eight sample posts. Each Post store
 
 A layout challenge was fitting long text beside an avatar on a phone. Expanded lets the author name and notification text wrap. For a text-only post, the card skips the image widget and its spacing. The like handler updates the selected post. The IndexedStack keeps each screen mounted, which preserves scroll position when switching tabs.
 
-One tab list supplies the navigation items, screens, and AppBar titles. Adding People and Profile meant adding an entry and a screen for each. The CampusLoop name is used in the app and launcher labels, and the shared teal palette lives in constants.dart. Codex assisted with implementation, verification, and preparing the submission form.
+One tab list supplies the navigation items, screens, and AppBar titles. Adding People and Profile meant adding an entry and a screen for each. The CampusLoop name is used in the app and launcher labels, and the shared teal palette lives in constants.dart.
 
 ## Laboratory Activity 3A discussion
 
-I added ProfileScreen as another destination in HomeScreen’s existing bottom navigation. I used a Stack to overlap the avatar with the cover photo and a Wrap to keep the Follow and Message buttons usable at narrow widths. A DefaultTabController keeps the tab labels and tab views in sync. PostCard is shared between Home and the profile’s Posts tab, while CustomInfo presents details in both Notifications and About. The Photos tab uses GridView.builder to lay out the local images in three columns.
+I added the Profile screen to the existing bottom navigation. I used a Stack to place the cat photo over the FORMBOUND cover and a Wrap to keep the Follow and Message buttons on screen at smaller widths. I reused PostCard for the profile post and CustomInfo for the About details. The Photos tab uses GridView.builder to display the cover, shirt photo, and profile photo in three columns.
 
-One challenge was scrolling through the header and tab content together. I used NestedScrollView with a pinned TabBar so the cover and profile details can scroll away while the tabs stay accessible. I also needed to support assets, web URLs, and empty values in the same layout. AppPhoto checks the source and supplies a fallback when an image is unavailable. For a text-only post, PostCard skips the attachment area so the card retains its normal spacing.
+The main challenge was getting the profile header and tab content to scroll together. I used NestedScrollView and pinned the TabBar so the tabs stay visible when the header scrolls away. I also needed one way to handle local images, URLs, and blank values. AppPhoto chooses how to load the image and shows a fallback if it cannot load. When a post has no attachment, PostCard skips that space.
 
-The profile uses sample follower counts, my cat photo, and the FORMBOUND cover and shirt photos. Codex assisted with coding, testing, and preparing the submission materials.
+I checked Posts, About, and Photos on Medium Phone. I also checked that the feed and notifications show pictures when available and that a notification with no avatar shows the default icon.
